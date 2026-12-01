@@ -1,7 +1,7 @@
 {
   "id": "/manifesuto/",
-  "name": "マニフェスト印字システム",
-  "short_name": "マニフェスト印字",
+  "name": "マニフェスト記入システム",
+  "short_name": "マニフェスト記入システム",
   "lang": "ja",
   "start_url": "./",
   "scope": "./",
