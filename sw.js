@@ -1,7 +1,7 @@
 // オフライン対応：つながる時は常に最新版を取得して控えを更新し、つながらない時だけ控えを使う
 const CACHE_PREFIX = 'manifesuto-';
-const CACHE = CACHE_PREFIX + 'v1';
-const FILES = ['./', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png'];
+const CACHE = CACHE_PREFIX + 'v2';
+const FILES = ['./', 'manifest.webmanifest', 'icons/app-192.png', 'icons/app-512.png', 'icons/app-maskable-512.png'];
 const TIMEOUT_MS = 5000;
 
 self.addEventListener('install', e => {
