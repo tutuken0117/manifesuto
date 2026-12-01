@@ -4012,6 +4012,11 @@
       pushMasterToCloud();
       showToast('✅ マスターデータを保存し整列しました！');
     }
+
+    // オフラインでも開けるよう、アプリ本体の控えをブラウザに持たせる（データの保存先はこれまで通り）
+    if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+      navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).catch(e => console.error('オフライン準備に失敗しました:', e));
+    }
   </script>
 </body>
 </html>
