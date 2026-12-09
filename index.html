@@ -559,6 +559,7 @@
     </div>
 
     <button class="btn mode-input-only" id="btn-print" style="margin-left:auto; background:#f97316; color:#ffffff; border:2px solid #c2410c; font-size:14px; padding:9px 20px; border-radius:8px; box-shadow:0 3px 8px rgba(249,115,22,0.4);" onclick="printPage()">🖨️ 印刷する</button>
+    <button class="btn btn-green" id="btn-install" style="display:none; font-size:13px; padding:8px 14px; border-radius:8px;" onclick="installApp()" title="このシステムをアプリとしてPCに入れ、デスクトップにアイコンを作ります">📲 デスクトップに追加</button>
   </div>
 
   <div id="panel-spacer"></div>
@@ -4016,6 +4017,34 @@
     // オフラインでも開けるよう、アプリ本体の控えをブラウザに持たせる（データの保存先はこれまで通り）
     if ('serviceWorker' in navigator && location.protocol !== 'file:') {
       navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).catch(e => console.error('オフライン準備に失敗しました:', e));
+    }
+
+    // 「デスクトップに追加」ボタン：ブラウザがインストールできると知らせてきた時だけ表示する
+    // （インストール済み・アプリとして起動中・対応していないブラウザでは表示しない）
+    let deferredInstallPrompt = null;
+    window.addEventListener('beforeinstallprompt', function(e) {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      const btn = document.getElementById('btn-install');
+      if (btn) btn.style.display = '';
+      adjustPanelSpacer();
+    });
+    window.addEventListener('appinstalled', function() {
+      deferredInstallPrompt = null;
+      const btn = document.getElementById('btn-install');
+      if (btn) btn.style.display = 'none';
+      adjustPanelSpacer();
+      showToast('✅ デスクトップに追加しました');
+    });
+    async function installApp() {
+      if (!deferredInstallPrompt) {
+        alert('このブラウザではボタンから追加できません。\nChromeは右上の「︙」→「キャスト、保存、共有」→「ページをアプリとしてインストール」、\nEdgeは右上の「…」→「その他のツール」→「アプリ」→「このサイトをアプリとしてインストール」から追加してください。');
+        return;
+      }
+      const promptEvent = deferredInstallPrompt;
+      deferredInstallPrompt = null;
+      promptEvent.prompt();
+      await promptEvent.userChoice;
     }
   </script>
 </body>
